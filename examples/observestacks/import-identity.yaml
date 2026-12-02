@@ -1,0 +1,27 @@
+apiVersion: aws.hops.ops.com.ai/v1alpha1
+kind: ObserveStack
+metadata:
+  name: existing
+  namespace: default
+spec:
+  clusterName: example
+  aws:
+    region: us-east-2
+    openCostPodIdentity:
+      name: existing-controller
+      role:
+        externalName: example-controller
+      association:
+        externalName: a-0123456789abcdef0
+      managementPolicies:
+      - Observe
+      inlinePolicy: []
+      managedPolicyArns: []
+  nodePool:
+    enabled: false
+  storageClassDefaults:
+    create: false
+  metricsServer:
+    enabled: false
+  managementPolicies:
+  - Observe

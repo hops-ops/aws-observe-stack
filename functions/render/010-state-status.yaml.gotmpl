@@ -140,7 +140,7 @@
   (get $checkReady "datasource-tempo")
   (get $checkReady "dashboard-opencost-overview")
   (get $checkReady "dashboard-opencost-namespace")
-  (or (not $state.aws.manageOpenCostPodIdentity) (get $checkReady "opencost-pod-identity"))
+  (get $checkReady "opencost-pod-identity")
   (get $checkReady "vpa")
   (get $checkReady "goldilocks")
 }}

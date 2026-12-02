@@ -585,7 +585,7 @@
     "providerConfigRef" $kubernetesProviderConfigRef
   )
   "aws" (dict
-    "manageOpenCostPodIdentity" (dig "manageOpenCostPodIdentity" true $aws)
+    "openCostPodIdentity" ($aws.openCostPodIdentity | default dict)
     "region" $awsRegion
     "providerConfigRef" $awsProviderConfigRef
     "permissionsBoundaryArn" ($aws.permissionsBoundaryArn | default "")

@@ -3216,39 +3216,26 @@ _items = [
     }
 
     metav1alpha1.CompositionTest {
-        metadata.name = "externally-managed-identity"
+        metadata.name = "import-existing-identity"
         spec = {
             compositionPath = "apis/observestacks/composition.yaml"
             xrdPath = "apis/observestacks/definition.yaml"
-            xrPath = "examples/observestacks/external-identity.yaml"
+            xrPath = "examples/observestacks/import-identity.yaml"
             timeoutSeconds = 60
             validate = False
-            observedResources = [{
-                apiVersion = "helm.m.crossplane.io/v1beta1"
-                kind = "Release"
-                metadata.name = key
-                metadata.namespace = "default"
-                metadata.annotations = {"crossplane.io/composition-resource-name" = key}
-                status.conditions = [{type = "Ready", status = "True"}]
-            } for key in ["kube-prometheus-stack", "loki", "tempo", "k8s-monitoring", "grafana-operator", "vpa", "goldilocks"]] + [{
-                apiVersion = "kubernetes.m.crossplane.io/v1alpha1"
-                kind = "Object"
-                metadata.name = "existing-" + key
-                metadata.namespace = "default"
-                metadata.annotations = {"crossplane.io/composition-resource-name" = key}
-                status.conditions = [{type = "Ready", status = "True"}]
-            } for key in ["grafana-instance", "datasource-prometheus", "datasource-loki", "datasource-tempo", "dashboard-opencost-overview", "dashboard-opencost-namespace"]]
             assertResources = [
                 {
-                    apiVersion = "helm.m.crossplane.io/v1beta1"
-                    kind = "Release"
-                    metadata.name = "kube-prometheus-stack"
-                }
-                {
                     apiVersion = "aws.hops.ops.com.ai/v1alpha1"
-                    kind = "ObserveStack"
-                    metadata.name = "existing"
-                    status.ready = True
+                    kind = "PodIdentity"
+                    metadata.name = "existing-controller"
+                    spec = {
+                        managementPolicies = ["Observe"]
+                        roleNameOverride = "example-controller"
+                        role.externalName = "example-controller"
+                        association.externalName = "a-0123456789abcdef0"
+                        inlinePolicy = []
+                        managedPolicyArns = []
+                    }
                 }
             ]
         }
