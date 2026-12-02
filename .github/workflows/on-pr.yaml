@@ -33,6 +33,7 @@ jobs:
       examples: |
         [
           { "example": "examples/observestacks/minimal.yaml" },
+          { "example": "examples/observestacks/import-identity.yaml" },
           { "example": "examples/observestacks/pvc.yaml" },
           { "example": "examples/observestacks/s3.yaml" },
           { "example": "examples/observestacks/s3.yaml", "observed_resources": "examples/test/mocks/observed-resources/s3/steps/1" },
