@@ -25,6 +25,7 @@ generate-configuration:
 # Format: example_path::observed_resources_path (observed_resources_path is optional)
 EXAMPLES := \
     examples/observestacks/minimal.yaml:: \
+    examples/observestacks/external-identity.yaml:: \
     examples/observestacks/pvc.yaml:: \
     examples/observestacks/s3.yaml:: \
     examples/observestacks/s3.yaml::examples/test/mocks/observed-resources/s3/steps/1 \

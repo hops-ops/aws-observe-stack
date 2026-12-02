@@ -1,0 +1,16 @@
+apiVersion: aws.hops.ops.com.ai/v1alpha1
+kind: ObserveStack
+metadata:
+  name: existing
+  namespace: default
+spec:
+  clusterName: example
+  aws:
+    region: us-east-2
+    manageOpenCostPodIdentity: false
+  nodePool:
+    enabled: false
+  storageClassDefaults:
+    create: false
+  metricsServer:
+    enabled: false

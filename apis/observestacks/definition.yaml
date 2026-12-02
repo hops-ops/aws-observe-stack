@@ -274,6 +274,10 @@ spec:
                 description: AWS account and IAM configuration.
                 type: object
                 properties:
+                  manageOpenCostPodIdentity:
+                    description: Manage the OpenCost IAM role and EKS association. Set false when identity is managed separately.
+                    type: boolean
+                    default: true
                   region:
                     description: AWS region for the EKS cluster.
                     type: string

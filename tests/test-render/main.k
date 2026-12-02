@@ -3215,6 +3215,44 @@ _items = [
         }
     }
 
+    metav1alpha1.CompositionTest {
+        metadata.name = "externally-managed-identity"
+        spec = {
+            compositionPath = "apis/observestacks/composition.yaml"
+            xrdPath = "apis/observestacks/definition.yaml"
+            xrPath = "examples/observestacks/external-identity.yaml"
+            timeoutSeconds = 60
+            validate = False
+            observedResources = [{
+                apiVersion = "helm.m.crossplane.io/v1beta1"
+                kind = "Release"
+                metadata.name = key
+                metadata.namespace = "default"
+                metadata.annotations = {"crossplane.io/composition-resource-name" = key}
+                status.conditions = [{type = "Ready", status = "True"}]
+            } for key in ["kube-prometheus-stack", "loki", "tempo", "k8s-monitoring", "grafana-operator", "vpa", "goldilocks"]] + [{
+                apiVersion = "kubernetes.m.crossplane.io/v1alpha1"
+                kind = "Object"
+                metadata.name = "existing-" + key
+                metadata.namespace = "default"
+                metadata.annotations = {"crossplane.io/composition-resource-name" = key}
+                status.conditions = [{type = "Ready", status = "True"}]
+            } for key in ["grafana-instance", "datasource-prometheus", "datasource-loki", "datasource-tempo", "dashboard-opencost-overview", "dashboard-opencost-namespace"]]
+            assertResources = [
+                {
+                    apiVersion = "helm.m.crossplane.io/v1beta1"
+                    kind = "Release"
+                    metadata.name = "kube-prometheus-stack"
+                }
+                {
+                    apiVersion = "aws.hops.ops.com.ai/v1alpha1"
+                    kind = "ObserveStack"
+                    metadata.name = "existing"
+                    status.ready = True
+                }
+            ]
+        }
+    }
 ]
 
 items = _items

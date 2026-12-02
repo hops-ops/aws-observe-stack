@@ -310,3 +310,15 @@ make render
 make validate
 make test
 ```
+
+## Externally managed OpenCost identity
+
+The OpenCost role and EKS association can be managed outside ObserveStack. Loki and Tempo keep their storage identity settings.
+
+```yaml
+spec:
+  aws:
+    manageOpenCostPodIdentity: false
+```
+
+The default is true. Before changing an existing claim to false, transfer ownership of any composed identity you intend to retain. Crossplane removes resources omitted from the desired composition, and their management policies govern external deletion.
