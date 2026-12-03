@@ -21,9 +21,16 @@ spec:
     chart:
       name: metrics-server
       repository: https://kubernetes-sigs.github.io/metrics-server/
+      {{- if hasKey $state.chartVersions "metricsServer" }}
+      version: {{ index $state.chartVersions "metricsServer" | quote }}
+      {{- else }}
       # renovate: datasource=helm depName=metrics-server registryUrl=https://kubernetes-sigs.github.io/metrics-server/
       version: 3.14.0
+      {{- end }}
     namespace: {{ $ms.namespace }}
+    {{- if ne $ms.maxHistory nil }}
+    maxHistory: {{ $ms.maxHistory }}
+    {{- end }}
     {{- if $ms.overrideAllValues }}
     values:
       {{- toYaml $ms.overrideAllValues | nindent 6 }}

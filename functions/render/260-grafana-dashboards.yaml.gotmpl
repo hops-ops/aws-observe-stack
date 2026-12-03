@@ -4,6 +4,7 @@
 # Gated on: grafana-operator + grafana-instance must be ready.
 #
 
+{{- if $state.addonsEnabled }}
 {{- $kps := $state.kubePrometheusStack }}
 {{- $k8sPCR := $state.kubernetes.providerConfigRef }}
 {{- $opencostOverviewDashboardName := "opencost-overview" }}
@@ -71,4 +72,5 @@ spec:
     name: {{ $k8sPCR.name }}
     kind: {{ $k8sPCR.kind }}
 
+{{- end }}
 {{- end }}

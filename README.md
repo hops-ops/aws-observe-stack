@@ -81,6 +81,17 @@ Alloy is the default metrics collector and remote-writes to Prometheus. To have
 Prometheus scrape an additional `ServiceMonitor` or `PodMonitor` directly,
 label it with `hops.ops.com.ai/scrape-directly: prometheus`.
 
+### Adopt existing Prometheus and Metrics Server releases
+
+Set `addonsEnabled: false` to run Prometheus with direct scrapes and omit the
+other bundled components. Metrics Server remains opt-in. Pin the installed
+chart versions in `chartVersions` and set each component's `maxHistory` to
+preserve its Helm history limit. Use `overrideAllValues` to retain the exact
+values of each existing deployment, including any Prometheus PVC settings.
+For the initial handoff use `managementPolicies: [Observe]` and match the
+existing Release names and namespaces.
+[Prometheus and Metrics Server example](examples/observestacks/prometheus-and-metrics.yaml)
+
 ### Goldilocks dashboard
 
 Goldilocks is installed with a cluster-only dashboard. Opt into a browser route

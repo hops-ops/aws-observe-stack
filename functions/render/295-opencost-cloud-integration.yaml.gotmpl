@@ -6,6 +6,7 @@
 # Only rendered when cloudCosts is enabled.
 #
 
+{{- if $state.addonsEnabled }}
 {{- if $state.cloudCosts.enabled }}
 {{- /*
      Use OpenCost's legacy flat AWS array format here.
@@ -40,4 +41,5 @@ spec:
     name: {{ $state.kubernetes.providerConfigRef.name }}
     kind: {{ $state.kubernetes.providerConfigRef.kind }}
 
+{{- end }}
 {{- end }}

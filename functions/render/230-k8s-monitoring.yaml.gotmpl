@@ -5,6 +5,7 @@
 # Chart defaults with destinations wired to Prometheus, Loki, and Tempo.
 #
 
+{{- if $state.addonsEnabled }}
 {{- $k8sMon := $state.k8sMonitoring }}
 {{- $kps := $state.kubePrometheusStack }}
 {{- $loki := $state.loki }}
@@ -243,3 +244,4 @@ spec:
   providerConfigRef:
     name: {{ $state.helm.providerConfigRef.name }}
     kind: {{ $state.helm.providerConfigRef.kind }}
+{{- end }}

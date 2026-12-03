@@ -3,6 +3,7 @@
 # AWS S3 storage for Loki (only when loki.storage.type=s3)
 #
 
+{{- if $state.addonsEnabled }}
 {{- if $state.aws.loki.s3.enabled }}
 
 {{- $bucketName := $state.aws.loki.s3.bucketName }}
@@ -231,4 +232,5 @@ spec:
 {{- end }}
 {{- end }}
 
+{{- end }}
 {{- end }}

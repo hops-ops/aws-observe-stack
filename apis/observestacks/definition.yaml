@@ -74,6 +74,9 @@ spec:
                   kind:
                     description: Kind of the ProviderConfig. Defaults to ProviderConfig.
                     type: string
+              addonsEnabled:
+                description: Install Loki, Tempo, k8s-monitoring, Grafana Operator, VPA, Goldilocks and their supporting resources. Defaults to true. Set false to manage kube-prometheus-stack and optionally Metrics Server without installing those components.
+                type: boolean
               chartVersions:
                 description: Optional component chart version overrides. Omitted components use the packaged defaults, allowing chart upgrades to be scheduled independently of configuration API upgrades.
                 type: object
@@ -99,6 +102,9 @@ spec:
                   goldilocks:
                     type: string
                     minLength: 1
+                  metricsServer:
+                    type: string
+                    minLength: 1
               namespace:
                 description: Shared namespace for all components. Defaults to monitoring.
                 type: string
@@ -106,6 +112,14 @@ spec:
                 description: Default StorageClass settings used when components use storage.type=pvc.
                 type: object
                 properties:
+                  maxHistory:
+                    description: Maximum number of Helm release revisions to keep.
+                    type: integer
+                    minimum: 0
+                  maxHistory:
+                    description: Maximum number of Helm release revisions to keep.
+                    type: integer
+                    minimum: 0
                   create:
                     description: Whether to create StorageClass resources by default.
                     type: boolean

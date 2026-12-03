@@ -6,6 +6,7 @@
 # to use historical metrics instead of the metrics-server alone.
 #
 
+{{- if $state.addonsEnabled }}
 {{- $vpa := $state.vpa }}
 {{- $kps := $state.kubePrometheusStack }}
 {{- $prometheusUrl := printf "http://%s.%s.svc:9090" $kps.prometheusServiceName $kps.namespace }}
@@ -60,3 +61,4 @@ spec:
   providerConfigRef:
     name: {{ $state.helm.providerConfigRef.name }}
     kind: {{ $state.helm.providerConfigRef.kind }}
+{{- end }}

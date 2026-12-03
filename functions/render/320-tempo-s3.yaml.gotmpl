@@ -3,6 +3,7 @@
 # AWS S3 storage for Tempo (only when tempo.storage.type=s3)
 #
 
+{{- if $state.addonsEnabled }}
 {{- if $state.aws.tempo.s3.enabled }}
 
 {{- $bucketName := $state.aws.tempo.s3.bucketName }}
@@ -231,4 +232,5 @@ spec:
 {{- end }}
 {{- end }}
 
+{{- end }}
 {{- end }}

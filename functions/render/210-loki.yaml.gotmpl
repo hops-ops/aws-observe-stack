@@ -5,6 +5,7 @@
 # Chart defaults (SingleBinary mode) with AWS S3 or PVC storage config.
 #
 
+{{- if $state.addonsEnabled }}
 {{- $loki := $state.loki }}
 
 ---
@@ -167,3 +168,4 @@ spec:
   providerConfigRef:
     name: {{ $state.helm.providerConfigRef.name }}
     kind: {{ $state.helm.providerConfigRef.kind }}
+{{- end }}

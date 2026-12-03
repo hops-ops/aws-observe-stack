@@ -3,6 +3,7 @@
 # AWS Pod Identity for OpenCost billing access
 #
 
+{{- if $state.addonsEnabled }}
 {{- $identity := $state.aws.openCostPodIdentity }}
 {{- $identityName := $identity.name | default (printf "%s-opencost%s" $state.name $state.podIdentitySuffix) }}
 ---
@@ -181,4 +182,5 @@ spec:
     kind: Release
     resourceRef:
       name: {{ $state.k8sMonitoring.name }}
+{{- end }}
 {{- end }}
