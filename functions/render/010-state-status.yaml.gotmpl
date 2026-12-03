@@ -128,45 +128,49 @@
 # ==============================================================================
 # Compute status
 # ==============================================================================
-{{- $requiredReady := list
-  (get $checkReady "kube-prometheus-stack")
-  (get $checkReady "loki")
-  (get $checkReady "tempo")
-  (get $checkReady "k8s-monitoring")
-  (get $checkReady "grafana-operator")
-  (get $checkReady "grafana-instance")
-  (get $checkReady "datasource-prometheus")
-  (get $checkReady "datasource-loki")
-  (get $checkReady "datasource-tempo")
-  (get $checkReady "dashboard-opencost-overview")
-  (get $checkReady "dashboard-opencost-namespace")
-  (get $checkReady "opencost-pod-identity")
-  (get $checkReady "vpa")
-  (get $checkReady "goldilocks")
-}}
+{{- $requiredReady := list (get $checkReady "kube-prometheus-stack") }}
+{{- if $state.addonsEnabled }}
+  {{- $requiredReady = concat $requiredReady (list
+    (get $checkReady "loki")
+    (get $checkReady "tempo")
+    (get $checkReady "k8s-monitoring")
+    (get $checkReady "grafana-operator")
+    (get $checkReady "grafana-instance")
+    (get $checkReady "datasource-prometheus")
+    (get $checkReady "datasource-loki")
+    (get $checkReady "datasource-tempo")
+    (get $checkReady "dashboard-opencost-overview")
+    (get $checkReady "dashboard-opencost-namespace")
+    (get $checkReady "opencost-pod-identity")
+    (get $checkReady "vpa")
+    (get $checkReady "goldilocks")
+  ) }}
+{{- end }}
 
 {{- if $state.aws.prometheus.pvc.storageClass.create }}
   {{- $requiredReady = append $requiredReady (get $checkReady "prometheus-storageclass") }}
 {{- end }}
-{{- if $state.aws.loki.s3.enabled }}
-  {{- $requiredReady = append $requiredReady (get $checkReady "loki-storage-key") }}
-  {{- $requiredReady = append $requiredReady (get $checkReady "loki-bucket") }}
-  {{- $requiredReady = append $requiredReady (get $checkReady "loki-bucket-pab") }}
-  {{- $requiredReady = append $requiredReady (get $checkReady "loki-bucket-encryption") }}
-  {{- $requiredReady = append $requiredReady (get $checkReady "loki-bucket-lifecycle") }}
-  {{- $requiredReady = append $requiredReady (get $checkReady "loki-pod-identity") }}
-{{- else if $state.aws.loki.pvc.storageClass.create }}
-  {{- $requiredReady = append $requiredReady (get $checkReady "loki-storageclass") }}
-{{- end }}
-{{- if $state.aws.tempo.s3.enabled }}
-  {{- $requiredReady = append $requiredReady (get $checkReady "tempo-storage-key") }}
-  {{- $requiredReady = append $requiredReady (get $checkReady "tempo-bucket") }}
-  {{- $requiredReady = append $requiredReady (get $checkReady "tempo-bucket-pab") }}
-  {{- $requiredReady = append $requiredReady (get $checkReady "tempo-bucket-encryption") }}
-  {{- $requiredReady = append $requiredReady (get $checkReady "tempo-bucket-lifecycle") }}
-  {{- $requiredReady = append $requiredReady (get $checkReady "tempo-pod-identity") }}
-{{- else if $state.aws.tempo.pvc.storageClass.create }}
-  {{- $requiredReady = append $requiredReady (get $checkReady "tempo-storageclass") }}
+{{- if $state.addonsEnabled }}
+  {{- if $state.aws.loki.s3.enabled }}
+    {{- $requiredReady = append $requiredReady (get $checkReady "loki-storage-key") }}
+    {{- $requiredReady = append $requiredReady (get $checkReady "loki-bucket") }}
+    {{- $requiredReady = append $requiredReady (get $checkReady "loki-bucket-pab") }}
+    {{- $requiredReady = append $requiredReady (get $checkReady "loki-bucket-encryption") }}
+    {{- $requiredReady = append $requiredReady (get $checkReady "loki-bucket-lifecycle") }}
+    {{- $requiredReady = append $requiredReady (get $checkReady "loki-pod-identity") }}
+  {{- else if $state.aws.loki.pvc.storageClass.create }}
+    {{- $requiredReady = append $requiredReady (get $checkReady "loki-storageclass") }}
+  {{- end }}
+  {{- if $state.aws.tempo.s3.enabled }}
+    {{- $requiredReady = append $requiredReady (get $checkReady "tempo-storage-key") }}
+    {{- $requiredReady = append $requiredReady (get $checkReady "tempo-bucket") }}
+    {{- $requiredReady = append $requiredReady (get $checkReady "tempo-bucket-pab") }}
+    {{- $requiredReady = append $requiredReady (get $checkReady "tempo-bucket-encryption") }}
+    {{- $requiredReady = append $requiredReady (get $checkReady "tempo-bucket-lifecycle") }}
+    {{- $requiredReady = append $requiredReady (get $checkReady "tempo-pod-identity") }}
+  {{- else if $state.aws.tempo.pvc.storageClass.create }}
+    {{- $requiredReady = append $requiredReady (get $checkReady "tempo-storageclass") }}
+  {{- end }}
 {{- end }}
 {{- if $state.metricsServer.enabled }}
   {{- $requiredReady = append $requiredReady (get $checkReady "metrics-server") }}
@@ -174,7 +178,7 @@
 {{- if $state.nodePool.enabled }}
   {{- $requiredReady = append $requiredReady (get $checkReady "nodepool-observe") }}
 {{- end }}
-{{- if $state.cloudCosts.enabled }}
+{{- if and $state.addonsEnabled $state.cloudCosts.enabled }}
   {{- $requiredReady = append $requiredReady (get $checkReady "cloud-integration-secret") }}
 {{- end }}
 {{- if $state.grafana.database.enabled }}
@@ -188,9 +192,9 @@
     (dict "name" "pdb-prometheus" "enabled" $state.ha.prometheus.enabled)
     (dict "name" "pdb-alertmanager" "enabled" $state.ha.alertmanager.enabled)
     (dict "name" "pdb-grafana" "enabled" (and $state.ha.grafana.enabled $state.observed.grafanaPsql.exists))
-    (dict "name" "pdb-opencost" "enabled" $state.ha.opencost.enabled)
-    (dict "name" "pdb-loki" "enabled" $state.ha.loki.enabled)
-    (dict "name" "pdb-tempo" "enabled" $state.ha.tempo.enabled)
+    (dict "name" "pdb-opencost" "enabled" (and $state.addonsEnabled $state.ha.opencost.enabled))
+    (dict "name" "pdb-loki" "enabled" (and $state.addonsEnabled $state.ha.loki.enabled))
+    (dict "name" "pdb-tempo" "enabled" (and $state.addonsEnabled $state.ha.tempo.enabled))
   }}
     {{- if $pdb.enabled }}
       {{- $requiredReady = append $requiredReady (get $checkReady $pdb.name) }}

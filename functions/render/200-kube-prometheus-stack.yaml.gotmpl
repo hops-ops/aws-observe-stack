@@ -31,6 +31,9 @@ spec:
       version: 94.4.0
       {{- end }}
     namespace: {{ $kps.namespace }}
+    {{- if ne $kps.maxHistory nil }}
+    maxHistory: {{ $kps.maxHistory }}
+    {{- end }}
     {{- if $kps.overrideAllValues }}
     values:
       {{- toYaml $kps.overrideAllValues | nindent 6 }}
@@ -101,6 +104,11 @@ spec:
         )
       )
     }}
+    {{- if not $state.addonsEnabled }}
+      {{- $_ := unset $promSpec "enableRemoteWriteReceiver" }}
+      {{- $_ := unset $promSpec "serviceMonitorSelector" }}
+      {{- $_ := unset $promSpec "podMonitorSelector" }}
+    {{- end }}
     {{- $alertmanagerSpec := dict "resources" $alertmanagerResources }}
     {{- $grafanaValues := dict
       "enabled" true
@@ -180,6 +188,10 @@ spec:
         )
       )
     }}
+    {{- if not $state.addonsEnabled }}
+      {{- $grafanaBase = dict }}
+      {{- $_ := set $nodeExporterValues "enabled" true }}
+    {{- end }}
     {{- $_ := set $alertmanagerSpec "fullnameOverride" "alertmanager" }}
     {{- $_ := set $promSpec "fullnameOverride" "prometheus" }}
     {{- $_ := set $grafanaBase "fullnameOverride" "grafana" }}
@@ -304,6 +316,9 @@ spec:
         )
       )
     }}
+    {{- if not $state.addonsEnabled }}
+      {{- $ksmBase = dict }}
+    {{- end }}
     {{- $_ := set $ksmBase "fullnameOverride" "kube-state-metrics" }}
     {{- $ksm := merge $ksmValues $ksmBase }}
     {{- $defaults := dict
@@ -328,7 +343,7 @@ spec:
     name: {{ $state.helm.providerConfigRef.name }}
     kind: {{ $state.helm.providerConfigRef.kind }}
 
-{{- if and $state.observed.grafanaOperator.ready $state.observed.kubePrometheusStack.ready }}
+{{- if and $state.addonsEnabled $state.observed.grafanaOperator.ready $state.observed.kubePrometheusStack.ready }}
 ---
 apiVersion: protection.crossplane.io/v1beta1
 kind: Usage

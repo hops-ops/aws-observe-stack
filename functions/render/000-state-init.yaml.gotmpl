@@ -14,6 +14,7 @@
 {{- $clusterName := $spec.clusterName | default $name }}
 {{- $namespace := $spec.namespace | default "monitoring" }}
 {{- $managementPolicies := $spec.managementPolicies | default (list "*") }}
+{{- $addonsEnabled := dig "addonsEnabled" true $spec }}
 
 # Labels
 {{- $defaultLabels := dict
@@ -501,6 +502,9 @@
   {{- if and $exposureEnabled $compEnabled (eq $compHost "") }}
     {{- fail (printf "spec.exposure.%s.host is required when spec.exposure.%s.enabled is true" $compName $compName) }}
   {{- end }}
+  {{- if and $exposureEnabled $compEnabled (not $addonsEnabled) (has $compName (list "opencost" "goldilocks")) }}
+    {{- fail (printf "spec.exposure.%s requires addonsEnabled" $compName) }}
+  {{- end }}
   {{- if and $exposureEnabled $compEnabled (eq $compName "goldilocks") }}
     {{- if ne ($goldilocks.namespace | default $namespace) $namespace }}
       {{- fail "Goldilocks exposure requires the dashboard and Observe namespace to match" }}
@@ -572,6 +576,7 @@
 # Initialize $state
 # ==============================================================================
 {{- $state := dict
+  "addonsEnabled" $addonsEnabled
   "chartVersions" ($spec.chartVersions | default dict)
   "name" $name
   "clusterName" $clusterName
@@ -636,6 +641,7 @@
     "namespace" $namespace
   )
   "kubePrometheusStack" (dict
+    "maxHistory" $kubePrometheusStack.maxHistory
     "name" $kubePrometheusStackReleaseName
     "fullname" $kubePrometheusStackFullname
     "grafanaServiceName" $kubePrometheusStackGrafanaServiceName
@@ -681,6 +687,7 @@
     "overrideAllValues" ($goldilocks.overrideAllValues | default dict)
   )
   "metricsServer" (dict
+    "maxHistory" $metricsServer.maxHistory
     "enabled" $metricsServerEnabled
     "name" "metrics-server"
     "namespace" ($metricsServer.namespace | default "kube-system")

@@ -9,6 +9,7 @@
 # existing Grafana service.
 #
 
+{{- if $state.addonsEnabled }}
 {{- $kps := $state.kubePrometheusStack }}
 {{- $loki := $state.loki }}
 {{- $tempo := $state.tempo }}
@@ -304,4 +305,5 @@ spec:
     kind: Object
     resourceRef:
       name: {{ $state.name }}-datasource-tempo
+{{- end }}
 {{- end }}

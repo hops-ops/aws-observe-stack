@@ -41,6 +41,7 @@ jobs:
           { "example": "examples/observestacks/nodepool.yaml" },
           { "example": "examples/observestacks/spot-feed.yaml" },
           { "example": "examples/observestacks/metrics-server.yaml" },
+          { "example": "examples/observestacks/prometheus-and-metrics.yaml" },
           { "example": "examples/observestacks/exposure.yaml" }
         ]
       api_path: apis/observestacks

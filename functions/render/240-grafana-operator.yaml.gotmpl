@@ -3,6 +3,7 @@
 # Helm Release: grafana-operator
 #
 
+{{- if $state.addonsEnabled }}
 {{- $grafOp := $state.grafanaOperator }}
 
 ---
@@ -51,3 +52,4 @@ spec:
   providerConfigRef:
     name: {{ $state.helm.providerConfigRef.name }}
     kind: {{ $state.helm.providerConfigRef.kind }}
+{{- end }}

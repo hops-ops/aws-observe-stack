@@ -3,6 +3,7 @@
 # Tempo filesystem StorageClass (only when tempo.storage.type=pvc)
 #
 
+{{- if $state.addonsEnabled }}
 {{- if and (not $state.aws.tempo.s3.enabled) $state.aws.tempo.pvc.storageClass.create }}
 ---
 apiVersion: kubernetes.m.crossplane.io/v1alpha1
@@ -28,4 +29,5 @@ spec:
   providerConfigRef:
     name: {{ $state.kubernetes.providerConfigRef.name }}
     kind: {{ $state.kubernetes.providerConfigRef.kind }}
+{{- end }}
 {{- end }}
