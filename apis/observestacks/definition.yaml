@@ -112,14 +112,6 @@ spec:
                 description: Default StorageClass settings used when components use storage.type=pvc.
                 type: object
                 properties:
-                  maxHistory:
-                    description: Maximum number of Helm release revisions to keep.
-                    type: integer
-                    minimum: 0
-                  maxHistory:
-                    description: Maximum number of Helm release revisions to keep.
-                    type: integer
-                    minimum: 0
                   create:
                     description: Whether to create StorageClass resources by default.
                     type: boolean
@@ -361,6 +353,10 @@ spec:
                 description: Configuration for the kube-prometheus-stack component.
                 type: object
                 properties:
+                  maxHistory:
+                    description: Maximum number of Helm release revisions to keep.
+                    type: integer
+                    minimum: 0
                   name:
                     description: Release name. Defaults to kube-prometheus-stack.
                     type: string
@@ -771,6 +767,10 @@ spec:
                 description: Optional metrics-server deployment for kubectl top and HPA support.
                 type: object
                 properties:
+                  maxHistory:
+                    description: Maximum number of Helm release revisions to keep.
+                    type: integer
+                    minimum: 0
                   enabled:
                     description: Whether to deploy metrics-server. Defaults to false.
                     type: boolean
