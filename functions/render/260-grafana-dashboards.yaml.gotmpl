@@ -73,4 +73,60 @@ spec:
     kind: {{ $k8sPCR.kind }}
 
 {{- end }}
+
+# ==============================================================================
+# Usage: Protect grafana-instance from deletion until dashboard-opencost-overview is deleted
+# grafana-operator removes operator.grafana.com/finalizer from the dashboard CR;
+# if the instance (and then the operator) go first, the dashboard Object hangs.
+# ==============================================================================
+{{- if and $state.observed.grafanaInstance.ready $state.observed.dashboardOpencostOverview.ready }}
+---
+apiVersion: protection.crossplane.io/v1beta1
+kind: Usage
+metadata:
+  name: {{ $state.name }}-delete-dashboard-opencost-overview-before-grafana-instance
+  annotations:
+    {{ setResourceNameAnnotation "usage-instance-dbopencostoverview" }}
+  labels: {{ $state.labels | toJson }}
+spec:
+  replayDeletion: true
+  of:
+    apiVersion: kubernetes.m.crossplane.io/v1alpha1
+    kind: Object
+    resourceRef:
+      name: {{ $state.name }}-grafana-instance
+  by:
+    apiVersion: kubernetes.m.crossplane.io/v1alpha1
+    kind: Object
+    resourceRef:
+      name: {{ $state.name }}-dashboard-opencost-overview
+{{- end }}
+
+# ==============================================================================
+# Usage: Protect grafana-instance from deletion until dashboard-opencost-namespace is deleted
+# grafana-operator removes operator.grafana.com/finalizer from the dashboard CR;
+# if the instance (and then the operator) go first, the dashboard Object hangs.
+# ==============================================================================
+{{- if and $state.observed.grafanaInstance.ready $state.observed.dashboardOpencostNamespace.ready }}
+---
+apiVersion: protection.crossplane.io/v1beta1
+kind: Usage
+metadata:
+  name: {{ $state.name }}-delete-dashboard-opencost-namespace-before-grafana-instance
+  annotations:
+    {{ setResourceNameAnnotation "usage-instance-dbopencostnamespace" }}
+  labels: {{ $state.labels | toJson }}
+spec:
+  replayDeletion: true
+  of:
+    apiVersion: kubernetes.m.crossplane.io/v1alpha1
+    kind: Object
+    resourceRef:
+      name: {{ $state.name }}-grafana-instance
+  by:
+    apiVersion: kubernetes.m.crossplane.io/v1alpha1
+    kind: Object
+    resourceRef:
+      name: {{ $state.name }}-dashboard-opencost-namespace
+{{- end }}
 {{- end }}
