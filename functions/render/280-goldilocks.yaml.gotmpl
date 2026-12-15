@@ -28,7 +28,7 @@ spec:
       version: {{ index $state.chartVersions "goldilocks" | quote }}
       {{- else }}
       # renovate: datasource=helm depName=goldilocks registryUrl=https://charts.fairwinds.com/stable
-      version: 11.3.2
+      version: 11.3.3
       {{- end }}
     namespace: {{ $goldilocks.namespace }}
     {{- if $goldilocks.overrideAllValues }}
