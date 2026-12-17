@@ -112,7 +112,7 @@ spec:
     # renovate: datasource=docker depName=prometheus/memcached-exporter registryUrl=https://quay.io
     {{- $memcachedExporterImageTag := "v0.18.0" }}
     # renovate: datasource=docker depName=kiwigrid/k8s-sidecar registryUrl=https://ghcr.io
-    {{- $sidecarImageTag := "2.14.3" }}
+    {{- $sidecarImageTag := "2.16.0" }}
     {{- $gatewayValues := dict
       "enabled" true
       "resources" $gatewayResources
